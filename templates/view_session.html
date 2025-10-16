@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}View Session{% endblock %}
+{% block content %}
+    <h2>Conversation</h2>
+    <div class="chat-window-history">
+        {% for message in messages %}
+            <div class="message {{ 'user-message' if message.sender == 'user' else 'ai-message' }}">
+                <p><strong>{{ 'You' if message.sender == 'user' else 'Oracle' }}:</strong></p>
+                <p>{{ message.message }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('history') }}">Back to History</a>
+{% endblock %}

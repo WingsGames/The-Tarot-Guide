@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}Session History{% endblock %}
+{% block content %}
+    <h2>Session History</h2>
+    <ul>
+        {% for session in sessions %}
+            <li>
+                Session started at {{ session.start_time }}
+                - <a href="{{ url_for('view_session', session_id=session.id) }}">View</a>
+            </li>
+        {% else %}
+            <li>No past sessions found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

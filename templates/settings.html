@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+    <h2>Settings</h2>
+    <form method="POST">
+        <label for="subscription_tier">Subscription Tier:</label>
+        <select name="subscription_tier" id="subscription_tier">
+            <option value="free" {% if user.subscription_tier == 'free' %}selected{% endif %}>Free</option>
+            <option value="paid" {% if user.subscription_tier == 'paid' %}selected{% endif %}>Paid</option>
+        </select>
+        <button type="submit">Save</button>
+    </form>
+    <p>Your current tier is: <strong>{{ user.subscription_tier }}</strong></p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Home - A-Eye Oracle{% endblock %}
+{% block content %}
+    <section class="action-strip">
+        <div class="action-item">
+            <label for="deck-select">Deck:</label>
+            <select id="deck-select" name="deck">
+                {% for deck in decks %}
+                    <option value="{{ deck.id }}">{{ deck.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="action-item">
+            <label for="spread-select">Spread:</label>
+            <select id="spread-select" name="spread">
+                <option value="1">One Card</option>
+                <option value="3">Three Card Spread</option>
+            </select>
+        </div>
+        <button id="draw-button">Draw Cards</button>
+    </section>
+
+    <div class="app-main">
+        <div class="chat-container">
+            <div class="chat-window">
+                <!-- Chat messages will appear here -->
+                <div class="message ai-message">Welcome to the Eye Oracle. How may I assist you?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Ask the oracle...">
+                <button>Send</button>
+            </div>
+        </div>
+
+        <div id="card-table" class="card-table">
+            <!-- Drawn cards will be displayed here -->
+        </div>
+    </div>
+{% endblock %}
